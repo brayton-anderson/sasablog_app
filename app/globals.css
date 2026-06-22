@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: 'Inter', system-ui, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0F1117;
+    color: #F0F4F8;
+  }
+
+  ::selection {
+    background-color: rgba(62, 207, 142, 0.25);
+    color: #F0F4F8;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0F1117;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3ECF8E;
+  }
+}
+
+@layer components {
+  /* Supabase Auth UI override for dark theme */
+  .supabase-auth-ui_ui-container {
+    color: #F0F4F8 !important;
+  }
+  .supabase-auth-ui_ui-input {
+    background: #1A1F2E !important;
+    border-color: #334155 !important;
+    color: #F0F4F8 !important;
+    border-radius: 8px !important;
+  }
+  .supabase-auth-ui_ui-input:focus {
+    border-color: #3ECF8E !important;
+    box-shadow: 0 0 0 2px rgba(62, 207, 142, 0.2) !important;
+  }
+  .supabase-auth-ui_ui-button {
+    background: #3ECF8E !important;
+    color: #0F1117 !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    transition: all 0.2s !important;
+  }
+  .supabase-auth-ui_ui-button:hover {
+    background: #26A870 !important;
+    transform: translateY(-1px) !important;
+  }
+  .supabase-auth-ui_ui-anchor {
+    color: #3ECF8E !important;
+  }
+  .supabase-auth-ui_ui-label {
+    color: #94A3B8 !important;
+  }
+  .supabase-auth-ui_ui-message {
+    color: #EF4444 !important;
+  }
+  .supabase-auth-ui_ui-divider {
+    background: #334155 !important;
+  }
+  .supabase-auth-ui_ui-divider-text {
+    color: #94A3B8 !important;
+    background: #0F1117 !important;
+  }
+
+  /* Prose content styling */
+  .prose-blog {
+    @apply text-offwhite/90 leading-relaxed;
+  }
+  .prose-blog h1, .prose-blog h2, .prose-blog h3 {
+    @apply text-offwhite font-bold mb-4 mt-8;
+  }
+  .prose-blog p {
+    @apply mb-4;
+  }
+  .prose-blog code {
+    @apply bg-card text-brand px-1.5 py-0.5 rounded font-mono text-sm;
+  }
+  .prose-blog pre {
+    @apply bg-card border border-slate/30 rounded-xl p-4 overflow-x-auto mb-6;
+  }
+  .prose-blog blockquote {
+    @apply border-l-4 border-brand pl-4 text-muted italic my-6;
+  }
+  .prose-blog a {
+    @apply text-brand hover:text-brand-dark underline underline-offset-2;
+  }
+  .prose-blog ul, .prose-blog ol {
+    @apply pl-6 mb-4 space-y-1;
+  }
+  .prose-blog li {
+    @apply text-offwhite/80;
+  }
+}
+
+@layer utilities {
+  .text-gradient-brand {
+    @apply bg-gradient-to-r from-brand to-brand-light bg-clip-text text-transparent;
+  }
+  .text-gradient-accent {
+    @apply bg-gradient-to-r from-accent to-purple bg-clip-text text-transparent;
+  }
+  .border-brand-glow {
+    border: 1px solid rgba(62, 207, 142, 0.3);
+    box-shadow: 0 0 20px rgba(62, 207, 142, 0.08);
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card;
+  }
+}
