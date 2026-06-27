@@ -4,7 +4,7 @@ import Image from 'next/image'
 import CommentFeed from '@/components/CommentFeed'
 import type { Post, Comment } from '@/types'
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: { params: { slug: string } }) {
   const { slug } = await params
   const supabase = await createClient()
   const { data: post } = await supabase
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 }
 
-export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function PostPage({ params }: { params: { slug: string } }) {
   const { slug } = await params
   const supabase = await createClient()
 

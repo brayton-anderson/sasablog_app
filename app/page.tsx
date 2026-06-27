@@ -1,3 +1,4 @@
+
 import { createClient } from '@/lib/supabase/server'
 import PostCard from '@/components/PostCard'
 import HeroSection from '@/components/HeroSection'
@@ -8,17 +9,12 @@ export const revalidate = 0 // always fresh
 export default async function HomePage() {
   const supabase = await createClient()
 
-  const { data: posts, error } = await supabase
-    .from('posts')
-    .select(`
+  const { data: posts, error } = await supabase.from('posts').select(`
       id, title, slug, content, image_url, published,
       word_count, created_at, user_id,
       author:user_id ( email, display_name ),
       comments ( count )
-    `)
-    .eq('published', true)
-    .order('created_at', { ascending: false })
-    .limit(20)
+    `).eq('published', true).order('created_at', { ascending: false }).limit(20)
 
   if (error) {
     console.error('Feed error:', error.message)
@@ -57,3 +53,4 @@ export default async function HomePage() {
     </div>
   )
 }
+
